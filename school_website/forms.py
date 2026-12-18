@@ -10,7 +10,7 @@ def _m(lang: str) -> dict:
     return get_ui_strings(normalize_lang(lang))
 
 
-def ContactForm(lang: str = "en"):
+def ContactForm(lang: str = "ar"):
     msg = _m(lang)
 
     class _ContactForm(FlaskForm):
@@ -41,7 +41,7 @@ def ContactForm(lang: str = "en"):
     return _ContactForm
 
 
-def RegistrationForm(lang: str = "en"):
+def RegistrationForm(lang: str = "ar"):
     msg = _m(lang)
 
     class _RegistrationForm(FlaskForm):
@@ -84,7 +84,7 @@ def RegistrationForm(lang: str = "en"):
     return _RegistrationForm
 
 
-def LoginForm(lang: str = "en"):
+def LoginForm(lang: str = "ar"):
     msg = _m(lang)
 
     class _LoginForm(FlaskForm):

@@ -2,67 +2,67 @@
 
 SAMPLE_TEACHERS = [
     {
-        "name_en": "Dr. Sarah Mitchell",
-        "name_ar": "د. سارة ميتشيل",
+        "name_en": "Dr. Nour Hassan",
+        "name_ar": "د. نور حسن",
         "subject_en": "Mathematics",
         "subject_ar": "الرياضيات",
-        "qualification": "Ph.D. in Mathematics Education",
+        "qualification": "Ph.D., Faculty of Education, Cairo University",
         "image": "images/teachers/teacher1.svg",
         "bio_en": (
-            "Dr. Mitchell has taught mathematics for over fifteen years and enjoys "
-            "helping students build confidence through problem-solving."
+            "Dr. Nour has taught mathematics in Cairo for over fifteen years and helps "
+            "students grow through clear explanations and steady practice."
         ),
         "bio_ar": (
-            "تتمتع د. ميتشيل بخبرة تزيد عن خمس عشرة سنة في تدريس الرياضيات، "
-            "وتسعى لبناء ثقة الطلاب من خلال حل المسائل."
+            "تدرّس د. نور الرياضيات في القاهرة منذ أكثر من خمس عشرة سنة، "
+            "وتساعد الطلاب على التقدم بشرح واضح وتدريب مستمر."
         ),
     },
     {
-        "name_en": "Mr. Ahmed Al-Rashid",
-        "name_ar": "أ. أحمد الراشد",
+        "name_en": "Mr. Mahmoud Farouk",
+        "name_ar": "أ. محمود فاروق",
         "subject_en": "Science",
         "subject_ar": "العلوم",
-        "qualification": "M.Sc. in Physics",
+        "qualification": "M.Sc. in Physics, Ain Shams University",
         "image": "images/teachers/teacher2.svg",
         "bio_en": (
-            "Mr. Al-Rashid brings laboratory science to life with hands-on experiments "
-            "and clear explanations of natural phenomena."
+            "Mr. Mahmoud connects science to everyday life in Egypt through lab work "
+            "and experiments students can relate to."
         ),
         "bio_ar": (
-            "يجعل أ. الراشد العلوم حية من خلال التجارب العملية "
-            "وشرح الظواهر الطبيعية بوضوح."
+            "يربط أ. محمود العلوم بحياة الطلاب اليومية عبر التجارب العملية "
+            "والأنشطة المخبرية الممتعة."
         ),
     },
     {
-        "name_en": "Ms. Layla Hassan",
-        "name_ar": "أ. ليلى حسن",
-        "subject_en": "English Language",
-        "subject_ar": "اللغة الإنجليزية",
-        "qualification": "B.A. in English Literature, CELTA",
+        "name_en": "Ms. Yasmine Adel",
+        "name_ar": "أ. ياسمين عادل",
+        "subject_en": "Arabic Language",
+        "subject_ar": "اللغة العربية",
+        "qualification": "B.A. in Arabic Literature, Alexandria University",
         "image": "images/teachers/teacher3.svg",
         "bio_en": (
-            "Ms. Hassan focuses on reading, writing, and communication skills "
-            "so students can express themselves clearly in English."
+            "Ms. Yasmine develops reading, writing, and expression skills "
+            "with a focus on Modern Standard Arabic and Egyptian cultural texts."
         ),
         "bio_ar": (
-            "تركز أ. حسن على القراءة والكتابة ومهارات التواصل "
-            "لتمكين الطلاب من التعبير بوضوح بالإنجليزية."
+            "تنمّي أ. ياسمين مهارات القراءة والكتابة والتعبير "
+            "مع اهتمام بالنصوص العربية والثقافة المصرية."
         ),
     },
     {
-        "name_en": "Mr. James Cooper",
-        "name_ar": "أ. جيمس كوبر",
+        "name_en": "Mr. Karim Saeed",
+        "name_ar": "أ. كريم سعيد",
         "subject_en": "Physical Education",
         "subject_ar": "التربية البدنية",
-        "qualification": "B.Ed. in Sports Science",
+        "qualification": "B.Ed. in Physical Education, Helwan University",
         "image": "images/teachers/teacher4.svg",
         "bio_en": (
-            "Mr. Cooper promotes teamwork, healthy habits, and inclusive "
-            "sports activities for every student."
+            "Mr. Karim encourages teamwork, fitness, and fair play through sports "
+            "programs suited to every student."
         ),
         "bio_ar": (
-            "يشجع أ. كوبر العمل الجماعي والعادات الصحية "
-            "والأنشطة الرياضية الشاملة لجميع الطلاب."
+            "يشجع أ. كريم العمل الجماعي واللياقة واللعب النظيف "
+            "من خلال برامج رياضية تناسب جميع الطلاب."
         ),
     },
 ]

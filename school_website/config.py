@@ -9,6 +9,8 @@ load_dotenv(BASE_DIR / ".env")
 
 
 class Config:
+    # Use 5001 by default — macOS AirPlay Receiver often occupies port 5000 and returns HTTP 403.
+    PORT = int(os.environ.get("PORT", "5001"))
     SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-change-in-production")
     SQLALCHEMY_DATABASE_URI = os.environ.get(
         "DATABASE_URL",

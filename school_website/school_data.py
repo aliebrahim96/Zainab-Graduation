@@ -3,13 +3,13 @@
 LOCALIZED = {
     "en": {
         "school": {
-            "name": "Zainab Private School",
+            "name": "School Hub",
             "tagline": "Nurturing minds, building character, inspiring excellence.",
-            "logo_icon": "ZS",
-            "phone": "+1 (555) 123-4567",
-            "email": "info@zainabschool.edu",
-            "address_line1": "124 Education Avenue",
-            "address_line2": "Springfield, ST 22015",
+            "logo_icon": "SH",
+            "phone": "+20 2 2415 7890",
+            "email": "info@schoolhub.edu.eg",
+            "address_line1": "15 El-Tahrir Street, Nasr City",
+            "address_line2": "Cairo 11765, Egypt",
         },
         "features": [
             {
@@ -35,13 +35,13 @@ LOCALIZED = {
         ],
         "about": {
             "intro": (
-                "Zainab Private School is a welcoming community where students from diverse "
+                "School Hub is a welcoming community where students from diverse "
                 "backgrounds learn with confidence, curiosity, and respect."
             ),
             "history": (
-                "Founded in 1998, our school began with a small group of families who wanted a "
-                "personalized education in a safe environment. Today we serve hundreds of students "
-                "while keeping the same commitment to individual attention and academic rigor."
+                "Founded in 1998 in Cairo, our school began with a small group of families in Nasr City "
+                "who wanted personalized education in a safe environment. Today we serve hundreds of "
+                "students across Greater Cairo while keeping individual attention and academic rigor."
             ),
             "mission": (
                 "To provide a balanced, high-quality education that develops critical thinking, "
@@ -67,13 +67,13 @@ LOCALIZED = {
     },
     "ar": {
         "school": {
-            "name": "مدرسة زينب الخاصة",
+            "name": "سكول هاب",
             "tagline": "نرعى العقول، نبني الشخصية، ونلهم التميز.",
-            "logo_icon": "زي",
-            "phone": "+966 12 345 6789",
-            "email": "info@zainabschool.edu",
-            "address_line1": "شارع التعليم 124",
-            "address_line2": "الرياض، المملكة العربية السعودية",
+            "logo_icon": "شه",
+            "phone": "+20 10 1234 5678",
+            "email": "info@schoolhub.edu.eg",
+            "address_line1": "١٥ شارع التحرير، مدينة نصر",
+            "address_line2": "القاهرة ١١٧٦٥، جمهورية مصر العربية",
         },
         "features": [
             {
@@ -99,12 +99,12 @@ LOCALIZED = {
         ],
         "about": {
             "intro": (
-                "مدرسة زينب الخاصة مجتمع ترحيبي يتعلم فيه طلاب من خلفيات متنوعة "
+                "سكول هاب مجتمع ترحيبي يتعلم فيه طلاب من خلفيات متنوعة "
                 "بثقة وفضول واحترام."
             ),
             "history": (
-                "تأسست مدرستنا عام 1998 على يد عدد من العائلات التي رغبت في تعليم شخصي "
-                "في بيئة آمنة. اليوم نخدم مئات الطلاب مع الحفاظ على الاهتمام الفردي والجدية الأكاديمية."
+                "تأسست مدرستنا عام 1998 في القاهرة على يد عائلات في مدينة نصر رغبت في تعليم شخصي "
+                "في بيئة آمنة. اليوم نخدم مئات الطلاب في القاهرة الكبرى مع الحفاظ على الاهتمام الفردي والجدية الأكاديمية."
             ),
             "mission": (
                 "تقديم تعليم متوازن وعالي الجودة ينمي التفكير النقدي والنزاهة والتعلم مدى الحياة."
@@ -130,4 +130,6 @@ LOCALIZED = {
 
 
 def get_localized_content(lang: str) -> dict:
-    return LOCALIZED.get(lang, LOCALIZED["en"])
+    from translations import DEFAULT_LANGUAGE
+
+    return LOCALIZED.get(lang, LOCALIZED[DEFAULT_LANGUAGE])

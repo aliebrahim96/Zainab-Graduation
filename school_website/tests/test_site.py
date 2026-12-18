@@ -28,6 +28,14 @@ class SiteTestCase(unittest.TestCase):
     def tearDown(self):
         self.ctx.pop()
 
+    def test_default_language_is_arabic(self):
+        with self.client as c:
+            with c.session_transaction() as sess:
+                sess.pop("lang", None)
+            response = c.get("/")
+            self.assertIn(b'dir="rtl"', response.data)
+            self.assertIn("سكول هاب".encode("utf-8"), response.data)
+
     def test_public_pages_return_200_en(self):
         with self.client.session_transaction() as sess:
             sess["lang"] = "en"
@@ -118,7 +126,7 @@ class SiteTestCase(unittest.TestCase):
                 "csrf_token": token,
                 "full_name": "Phase Six",
                 "email": email,
-                "phone": "+1 555 999 0000",
+                "phone": "+20 10 9876 5432",
                 "password": "testpass123",
                 "confirm_password": "testpass123",
             },
@@ -178,7 +186,7 @@ class SiteTestCase(unittest.TestCase):
         teachers = self.client.get("/teachers")
         self.assertIn(b'dir="rtl"', teachers.data)
         about = self.client.get("/about")
-        self.assertIn("مدرسة زينب".encode("utf-8"), about.data)
+        self.assertIn("سكول هاب".encode("utf-8"), about.data)
 
     def test_health_and_db_check(self):
         health = self.client.get("/health").get_json()

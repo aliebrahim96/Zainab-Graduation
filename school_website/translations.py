@@ -1,6 +1,6 @@
 """UI translation dictionaries (English / Arabic)."""
 
-DEFAULT_LANGUAGE = "en"
+DEFAULT_LANGUAGE = "ar"
 SUPPORTED_LANGUAGES = ("en", "ar")
 
 UI = {
@@ -78,7 +78,7 @@ UI = {
         "ph_email": "you@example.com",
         "ph_subject": "How can we help?",
         "ph_message": "Your message...",
-        "ph_phone": "+1 555 000 0000",
+        "ph_phone": "+20 10 1234 5678",
         "ph_password": "At least 8 characters",
         "ph_password_repeat": "Repeat password",
         "ph_login_password": "Your password",
@@ -178,7 +178,7 @@ UI = {
         "ph_email": "you@example.com",
         "ph_subject": "كيف يمكننا المساعدة؟",
         "ph_message": "اكتب رسالتك...",
-        "ph_phone": "+966 5XX XXX XXXX",
+        "ph_phone": "+20 10 1234 5678",
         "ph_password": "ثمانية أحرف على الأقل",
         "ph_password_repeat": "أعد إدخال كلمة المرور",
         "ph_login_password": "كلمة المرور",

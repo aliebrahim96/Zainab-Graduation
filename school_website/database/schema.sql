@@ -43,42 +43,42 @@ CREATE TABLE IF NOT EXISTS contact_messages (
 -- Sample teachers (safe to re-run only on empty DB; truncate first if re-importing)
 INSERT INTO teachers (name_en, name_ar, subject_en, subject_ar, qualification, image, bio_en, bio_ar) VALUES
 (
-  'Dr. Sarah Mitchell',
-  'د. سارة ميتشيل',
+  'Dr. Nour Hassan',
+  'د. نور حسن',
   'Mathematics',
   'الرياضيات',
-  'Ph.D. in Mathematics Education',
+  'Ph.D., Faculty of Education, Cairo University',
   'images/teachers/teacher1.svg',
-  'Dr. Mitchell has taught mathematics for over fifteen years and enjoys helping students build confidence through problem-solving.',
-  'تتمتع د. ميتشيل بخبرة تزيد عن خمس عشرة سنة في تدريس الرياضيات، وتسعى لبناء ثقة الطلاب من خلال حل المسائل.'
+  'Dr. Nour has taught mathematics in Cairo for over fifteen years and helps students grow through clear explanations and steady practice.',
+  'تدرّس د. نور الرياضيات في القاهرة منذ أكثر من خمس عشرة سنة، وتساعد الطلاب على التقدم بشرح واضح وتدريب مستمر.'
 ),
 (
-  'Mr. Ahmed Al-Rashid',
-  'أ. أحمد الراشد',
+  'Mr. Mahmoud Farouk',
+  'أ. محمود فاروق',
   'Science',
   'العلوم',
-  'M.Sc. in Physics',
+  'M.Sc. in Physics, Ain Shams University',
   'images/teachers/teacher2.svg',
-  'Mr. Al-Rashid brings laboratory science to life with hands-on experiments and clear explanations of natural phenomena.',
-  'يجعل أ. الراشد العلوم حية من خلال التجارب العملية وشرح الظواهر الطبيعية بوضوح.'
+  'Mr. Mahmoud connects science to everyday life in Egypt through lab work and experiments students can relate to.',
+  'يربط أ. محمود العلوم بحياة الطلاب اليومية عبر التجارب العملية والأنشطة المخبرية الممتعة.'
 ),
 (
-  'Ms. Layla Hassan',
-  'أ. ليلى حسن',
-  'English Language',
-  'اللغة الإنجليزية',
-  'B.A. in English Literature, CELTA',
+  'Ms. Yasmine Adel',
+  'أ. ياسمين عادل',
+  'Arabic Language',
+  'اللغة العربية',
+  'B.A. in Arabic Literature, Alexandria University',
   'images/teachers/teacher3.svg',
-  'Ms. Hassan focuses on reading, writing, and communication skills so students can express themselves clearly in English.',
-  'تركز أ. حسن على القراءة والكتابة ومهارات التواصل لتمكين الطلاب من التعبير بوضوح بالإنجليزية.'
+  'Ms. Yasmine develops reading, writing, and expression skills with a focus on Modern Standard Arabic and Egyptian cultural texts.',
+  'تنمّي أ. ياسمين مهارات القراءة والكتابة والتعبير مع اهتمام بالنصوص العربية والثقافة المصرية.'
 ),
 (
-  'Mr. James Cooper',
-  'أ. جيمس كوبر',
+  'Mr. Karim Saeed',
+  'أ. كريم سعيد',
   'Physical Education',
   'التربية البدنية',
-  'B.Ed. in Sports Science',
+  'B.Ed. in Physical Education, Helwan University',
   'images/teachers/teacher4.svg',
-  'Mr. Cooper promotes teamwork, healthy habits, and inclusive sports activities for every student.',
-  'يشجع أ. كوبر العمل الجماعي والعادات الصحية والأنشطة الرياضية الشاملة لجميع الطلاب.'
+  'Mr. Karim encourages teamwork, fitness, and fair play through sports programs suited to every student.',
+  'يشجع أ. كريم العمل الجماعي واللياقة واللعب النظيف من خلال برامج رياضية تناسب جميع الطلاب.'
 );
