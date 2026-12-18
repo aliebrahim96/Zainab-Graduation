@@ -1,0 +1,33 @@
+<footer class="site-footer">
+    <div class="container">
+        <div class="row g-4 py-5">
+            <div class="col-md-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="brand-mark brand-mark-sm">{{ school.logo_icon }}</span>
+                    <span class="fw-semibold text-white">{{ school.name }}</span>
+                </div>
+                <p class="text-footer-muted small mb-0">{{ school.tagline }}</p>
+            </div>
+            <div class="col-md-4">
+                <h6 class="text-gold text-uppercase small fw-bold mb-3">{{ _('footer_quick_links') }}</h6>
+                <ul class="list-unstyled footer-links small">
+                    <li><a href="{{ url_for('index') }}">{{ _('nav_home') }}</a></li>
+                    <li><a href="{{ url_for('about') }}">{{ _('nav_about') }}</a></li>
+                    <li><a href="{{ url_for('teachers') }}">{{ _('nav_teachers') }}</a></li>
+                    <li><a href="{{ url_for('contact') }}">{{ _('nav_contact') }}</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h6 class="text-gold text-uppercase small fw-bold mb-3">{{ _('footer_contact') }}</h6>
+                <ul class="list-unstyled text-footer-muted small mb-0">
+                    <li class="mb-2"><i class="bi bi-geo-alt me-2"></i>{{ school.address_line1 }}, {{ school.address_line2 }}</li>
+                    <li class="mb-2"><i class="bi bi-telephone me-2"></i>{{ school.phone }}</li>
+                    <li><i class="bi bi-envelope me-2"></i><a class="footer-link" href="mailto:{{ school.email }}">{{ school.email }}</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-top border-footer py-3 text-center">
+            <p class="small text-footer-muted mb-0">&copy; {{ current_year }} {{ school.name }}. {{ _('footer_rights') }}</p>
+        </div>
+    </div>
+</footer>

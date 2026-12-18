@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-label="School campus">
+  <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#3B82B8"/>
+    <stop offset="100%" stop-color="#173B67"/>
+  </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#sky)"/>
+  <rect y="380" width="1200" height="220" fill="#2d5a3d"/>
+  <rect x="380" y="200" width="440" height="220" fill="#F7F9FC" rx="4"/>
+  <polygon points="600,120 340,200 860,200" fill="#E9B95B"/>
+  <rect x="460" y="280" width="80" height="100" fill="#3B82B8"/>
+  <rect x="660" y="280" width="80" height="100" fill="#3B82B8"/>
+  <rect x="540" y="320" width="120" height="100" fill="#173B67"/>
+</svg>

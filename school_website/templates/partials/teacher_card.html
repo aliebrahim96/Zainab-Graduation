@@ -1,0 +1,18 @@
+{% set teacher_placeholder = url_for('static', filename='images/teachers/placeholder.svg') %}
+<div class="col-md-6 col-lg-4">
+    <article class="card teacher-card h-100 border-0 shadow-sm">
+        <div class="teacher-img-wrap">
+            <img src="{{ url_for('static', filename=teacher.image) }}"
+                 class="teacher-img"
+                 alt="{{ teacher.name_for(lang) }}"
+                 data-fallback="{{ teacher_placeholder }}"
+                 onerror="if(this.dataset.fallback){this.src=this.dataset.fallback}">
+        </div>
+        <div class="card-body">
+            <h3 class="h5 card-title text-navy mb-1">{{ teacher.name_for(lang) }}</h3>
+            <p class="text-blue small fw-semibold mb-2">{{ teacher.subject_for(lang) }}</p>
+            <p class="small text-muted mb-2"><i class="bi bi-award me-1"></i>{{ teacher.qualification }}</p>
+            <p class="card-text small mb-0">{{ teacher.bio_for(lang) }}</p>
+        </div>
+    </article>
+</div>

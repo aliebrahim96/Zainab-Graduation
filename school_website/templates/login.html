@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "partials/auth_card.html" import render_field %}
+
+{% block title %}{{ _('page_login') }} — {{ school.name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero-sm">
+    <div class="container py-4">
+        <h1 class="display-6 fw-bold text-white mb-2">{{ _('page_login') }}</h1>
+        <p class="text-white opacity-90 mb-0">{{ _('login_sub') }}</p>
+    </div>
+</section>
+
+<section class="py-5 section-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-sm contact-form-card">
+                    <div class="card-body p-4 p-md-5">
+                        <form method="post" action="{{ url_for('login') }}" novalidate>
+                            {{ form.hidden_tag() }}
+                            {{ render_field(form.email, _('ph_email')) }}
+                            {{ render_field(form.password, _('ph_login_password'), 'password') }}
+                            <button type="submit" class="btn btn-navy btn-lg w-100 mb-3">{{ _('login_btn') }}</button>
+                            <p class="small text-center text-muted mb-0">
+                                {{ _('new_here') }}
+                                <a href="{{ url_for('register') }}">{{ _('create_account') }}</a>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

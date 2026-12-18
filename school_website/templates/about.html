@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _('page_about') }} — {{ school.name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container py-5">
+        <h1 class="display-5 fw-bold text-white mb-2">{{ _('page_about') }}</h1>
+        <p class="lead text-white opacity-90 mb-0">{{ _('about_sub') }}</p>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-8">
+                <h2 class="section-title">{{ _('who_we_are') }}</h2>
+                <p class="text-muted">{{ about.intro }}</p>
+                <h2 class="section-title mt-5">{{ _('our_history') }}</h2>
+                <p class="text-muted">{{ about.history }}</p>
+            </div>
+            <div class="col-lg-4">
+                <div class="about-side-card p-4 rounded-4">
+                    <h3 class="h6 text-uppercase text-gold fw-bold mb-3">{{ _('at_a_glance') }}</h3>
+                    <ul class="list-unstyled small mb-0 text-muted">
+                        <li class="mb-2"><i class="bi bi-calendar3 text-blue me-2"></i>{{ _('glance_established') }}</li>
+                        <li class="mb-2"><i class="bi bi-translate text-blue me-2"></i>{{ _('glance_programs') }}</li>
+                        <li><i class="bi bi-shield-check text-blue me-2"></i>{{ _('glance_safe') }}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 section-light">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="about-block p-4 h-100">
+                    <h2 class="h4 text-navy mb-3"><i class="bi bi-bullseye text-gold me-2"></i>{{ _('mission') }}</h2>
+                    <p class="text-muted mb-0">{{ about.mission }}</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="about-block p-4 h-100">
+                    <h2 class="h4 text-navy mb-3"><i class="bi bi-eye text-gold me-2"></i>{{ _('vision') }}</h2>
+                    <p class="text-muted mb-0">{{ about.vision }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container">
+        <h2 class="section-title text-center">{{ _('educational_goals') }}</h2>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <ul class="goal-list mt-4">
+                    {% for goal in about.goals %}
+                    <li>{{ goal }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 section-light">
+    <div class="container">
+        <h2 class="section-title text-center mb-5">{{ _('school_values') }}</h2>
+        <div class="row g-4">
+            {% for title, desc in about.core_values %}
+            <div class="col-md-6 col-lg-3">
+                <div class="value-card h-100 p-4 text-center">
+                    <h3 class="h6 text-navy fw-bold">{{ title }}</h3>
+                    <p class="small text-muted mb-0">{{ desc }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

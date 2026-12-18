@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _('page_contact') }} — {{ school.name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container py-5">
+        <h1 class="display-5 fw-bold text-white mb-2">{{ _('page_contact') }}</h1>
+        <p class="lead text-white opacity-90 mb-0">{{ _('contact_sub') }}</p>
+    </div>
+</section>
+
+<section class="py-5 section-light">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-5">
+                <h2 class="h4 text-navy mb-4">{{ _('get_in_touch') }}</h2>
+                <div class="contact-info-card p-4 mb-4">
+                    <div class="d-flex gap-3 mb-3">
+                        <span class="contact-icon"><i class="bi bi-geo-alt"></i></span>
+                        <div>
+                            <h3 class="h6 text-navy mb-1">{{ _('address') }}</h3>
+                            <p class="small text-muted mb-0">{{ school.address_line1 }}<br>{{ school.address_line2 }}</p>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-3 mb-3">
+                        <span class="contact-icon"><i class="bi bi-telephone"></i></span>
+                        <div>
+                            <h3 class="h6 text-navy mb-1">{{ _('phone') }}</h3>
+                            <p class="small text-muted mb-0">{{ school.phone }}</p>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-3">
+                        <span class="contact-icon"><i class="bi bi-envelope"></i></span>
+                        <div>
+                            <h3 class="h6 text-navy mb-1">{{ _('email') }}</h3>
+                            <p class="small text-muted mb-0"><a href="mailto:{{ school.email }}">{{ school.email }}</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-sm contact-form-card">
+                    <div class="card-body p-4 p-md-5">
+                        <h2 class="h4 text-navy mb-4">{{ _('send_message') }}</h2>
+                        <form method="post" action="{{ url_for('contact') }}" novalidate>
+                            {{ form.hidden_tag() }}
+                            <div class="mb-3">
+                                <label class="form-label" for="name">{{ form.name.label.text }}</label>
+                                {{ form.name(class_="form-control" + (" is-invalid" if form.name.errors else ""), id="name", placeholder=_('ph_name')) }}
+                                {% for error in form.name.errors %}
+                                <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="email">{{ form.email.label.text }}</label>
+                                {{ form.email(class_="form-control" + (" is-invalid" if form.email.errors else ""), id="email", placeholder=_('ph_email')) }}
+                                {% for error in form.email.errors %}
+                                <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="subject">{{ form.subject.label.text }}</label>
+                                {{ form.subject(class_="form-control" + (" is-invalid" if form.subject.errors else ""), id="subject", placeholder=_('ph_subject')) }}
+                                {% for error in form.subject.errors %}
+                                <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label" for="message">{{ form.message.label.text }}</label>
+                                {{ form.message(class_="form-control" + (" is-invalid" if form.message.errors else ""), id="message", rows="5", placeholder=_('ph_message')) }}
+                                {% for error in form.message.errors %}
+                                <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            <button type="submit" class="btn btn-navy btn-lg w-100">{{ _('submit_message') }}</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

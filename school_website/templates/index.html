@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _('page_home') }} — {{ school.name }}{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="container position-relative">
+        <div class="row align-items-center min-vh-50 py-5">
+            <div class="col-lg-7 text-white hero-content">
+                <p class="text-gold fw-semibold text-uppercase small tracking-wide mb-2">{{ _('welcome') }}</p>
+                <h1 class="display-4 fw-bold mb-3">{{ school.name }}</h1>
+                <p class="lead mb-4 opacity-90">{{ school.tagline }}</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ url_for('about') }}" class="btn btn-gold btn-lg">{{ _('learn_about_us') }}</a>
+                    <a href="{{ url_for('contact') }}" class="btn btn-outline-light btn-lg">{{ _('get_in_touch') }}</a>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block">
+                <img src="{{ url_for('static', filename='images/hero.svg') }}" class="img-fluid hero-image rounded-4 shadow-lg" alt="{{ _('hero_alt') }}">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8 text-center">
+                <h2 class="section-title">{{ _('about_our_school') }}</h2>
+                <p class="text-muted mb-0">{{ about.intro }}</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="preview-card h-100 p-4">
+                    <h3 class="h5 text-navy"><i class="bi bi-bullseye text-gold me-2"></i>{{ _('mission') }}</h3>
+                    <p class="small text-muted mb-0">{{ about.mission }}</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="preview-card h-100 p-4">
+                    <h3 class="h5 text-navy"><i class="bi bi-eye text-gold me-2"></i>{{ _('vision') }}</h3>
+                    <p class="small text-muted mb-0">{{ about.vision }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <a href="{{ url_for('about') }}" class="btn btn-outline-navy">{{ _('read_more') }}</a>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 section-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">{{ _('why_choose_us') }}</h2>
+            <p class="text-muted">{{ _('why_choose_sub') }}</p>
+        </div>
+        <div class="row g-4">
+            {% for feature in features %}
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card text-center h-100 p-4">
+                    <div class="feature-icon-wrap"><i class="bi {{ feature.icon }}"></i></div>
+                    <h3 class="h6 fw-bold mb-1 text-navy">{{ feature.title }}</h3>
+                    <p class="small text-muted mb-0">{{ feature.text }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+                <h2 class="section-title mb-1">{{ _('featured_teachers') }}</h2>
+                <p class="text-muted mb-0">{{ _('featured_teachers_sub') }}</p>
+            </div>
+            <a href="{{ url_for('teachers') }}" class="btn btn-navy">{{ _('view_all_staff') }}</a>
+        </div>
+        <div class="row g-4">
+            {% for teacher in featured_teachers %}
+            {% include 'partials/teacher_card.html' %}
+            {% else %}
+            <div class="col-12">
+                <p class="text-muted text-center">{{ _('no_teachers_home') }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-5 section-navy text-white">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+                <h2 class="h3 fw-bold mb-3">{{ _('visit_contact') }}</h2>
+                <p class="opacity-90 mb-4">{{ _('visit_contact_sub') }}</p>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2"><i class="bi bi-geo-alt text-gold me-2"></i>{{ school.address_line1 }}, {{ school.address_line2 }}</li>
+                    <li class="mb-2"><i class="bi bi-telephone text-gold me-2"></i>{{ school.phone }}</li>
+                    <li><i class="bi bi-envelope text-gold me-2"></i>{{ school.email }}</li>
+                </ul>
+            </div>
+            <div class="col-lg-5 text-lg-end">
+                <a href="{{ url_for('contact') }}" class="btn btn-gold btn-lg">{{ _('contact_us') }}</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

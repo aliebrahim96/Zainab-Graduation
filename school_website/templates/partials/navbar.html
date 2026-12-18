@@ -1,0 +1,52 @@
+<nav class="navbar navbar-expand-lg navbar-dark site-navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('index') }}">
+            <span class="brand-mark">{{ school.logo_icon }}</span>
+            <span class="brand-text d-none d-sm-inline">{{ school.name }}</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="{{ _('nav_toggle') }}">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+                <li class="nav-item">
+                    <a class="nav-link {% if active_page == 'home' %}active{% endif %}" href="{{ url_for('index') }}">{{ _('nav_home') }}</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if active_page == 'about' %}active{% endif %}" href="{{ url_for('about') }}">{{ _('nav_about') }}</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if active_page == 'teachers' %}active{% endif %}" href="{{ url_for('teachers') }}">{{ _('nav_teachers') }}</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if active_page == 'contact' %}active{% endif %}" href="{{ url_for('contact') }}">{{ _('nav_contact') }}</a>
+                </li>
+                <li class="nav-item">
+                    <div class="lang-switcher d-flex align-items-center px-lg-2">
+                        <a class="lang-link {% if lang == 'en' %}active{% endif %}" href="{{ url_for('set_language', lang_code='en') }}" title="{{ _('lang_en') }}">EN</a>
+                        <span class="lang-divider" aria-hidden="true">|</span>
+                        <a class="lang-link {% if lang == 'ar' %}active{% endif %}" href="{{ url_for('set_language', lang_code='ar') }}" title="{{ _('lang_ar') }}">AR</a>
+                    </div>
+                </li>
+                {% if current_user %}
+                <li class="nav-item ms-lg-1">
+                    <span class="nav-link nav-user-pill py-1">
+                        <i class="bi bi-person-circle me-1"></i>{{ current_user.name }}
+                    </span>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('logout') }}">{{ _('nav_logout') }}</a>
+                </li>
+                {% else %}
+                <li class="nav-item ms-lg-1">
+                    <a class="nav-link {% if active_page == 'login' %}active{% endif %}" href="{{ url_for('login') }}">{{ _('nav_login') }}</a>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-sm btn-gold nav-register-btn {% if active_page == 'register' %}active{% endif %}" href="{{ url_for('register') }}">{{ _('nav_register') }}</a>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>

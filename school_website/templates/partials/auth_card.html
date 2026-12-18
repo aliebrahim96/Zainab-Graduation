@@ -1,0 +1,13 @@
+{% macro render_field(field, placeholder='', field_type='text') %}
+<div class="mb-3">
+    <label class="form-label" for="{{ field.id }}">{{ field.label.text }}</label>
+    {% if field_type == 'password' %}
+    {{ field(class_="form-control" + (" is-invalid" if field.errors else ""), id=field.id, placeholder=placeholder) }}
+    {% else %}
+    {{ field(class_="form-control" + (" is-invalid" if field.errors else ""), id=field.id, placeholder=placeholder) }}
+    {% endif %}
+    {% for error in field.errors %}
+    <div class="invalid-feedback d-block">{{ error }}</div>
+    {% endfor %}
+</div>
+{% endmacro %}
