@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _('page_admission') }} — {{ school.name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container py-5">
+        <h1 class="display-5 fw-bold text-white mb-2">{{ _('page_admission') }}</h1>
+        <p class="lead text-white opacity-90 mb-0">{{ _('admission_sub') }}</p>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container">
+        <h2 class="section-title">{{ _('academic_stages') }}</h2>
+        <p class="text-muted">{{ admission.stages_intro }}</p>
+        <div class="row g-4 mt-2">
+            {% for title, desc in admission.stages %}
+            <div class="col-md-4">
+                <div class="value-card h-100 p-4">
+                    <h3 class="h5 text-navy fw-bold mb-2">{{ title }}</h3>
+                    <p class="small text-muted mb-0">{{ desc }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-5 section-light">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-6">
+                <h2 class="section-title">{{ admission.requirements_title }}</h2>
+                <ul class="goal-list mt-3">
+                    {% for item in admission.requirements %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="col-lg-6">
+                <h2 class="section-title">{{ admission.steps_title }}</h2>
+                <ul class="goal-list mt-3">
+                    {% for item in admission.steps %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        <div class="text-center mt-5">
+            <a href="{{ url_for('register') }}" class="btn btn-navy btn-lg me-2">{{ _('nav_register') }}</a>
+            <a href="{{ url_for('contact') }}" class="btn btn-outline-navy btn-lg">{{ _('contact_us') }}</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

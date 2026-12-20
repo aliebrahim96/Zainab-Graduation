@@ -20,6 +20,12 @@
                     <a class="nav-link {% if active_page == 'teachers' %}active{% endif %}" href="{{ url_for('teachers') }}">{{ _('nav_teachers') }}</a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link {% if active_page == 'admission' %}active{% endif %}" href="{{ url_for('admission') }}">{{ _('nav_admission') }}</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if active_page == 'student_portal' %}active{% endif %}" href="{{ url_for('student_portal') }}">{{ _('nav_student_portal') }}</a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link {% if active_page == 'contact' %}active{% endif %}" href="{{ url_for('contact') }}">{{ _('nav_contact') }}</a>
                 </li>
                 <li class="nav-item">

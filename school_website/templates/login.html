@@ -19,6 +19,9 @@
                     <div class="card-body p-4 p-md-5">
                         <form method="post" action="{{ url_for('login') }}" novalidate>
                             {{ form.hidden_tag() }}
+                            {% if next_url %}
+                            <input type="hidden" name="next" value="{{ next_url }}">
+                            {% endif %}
                             {{ render_field(form.email, _('ph_email')) }}
                             {{ render_field(form.password, _('ph_login_password'), 'password') }}
                             <button type="submit" class="btn btn-navy btn-lg w-100 mb-3">{{ _('login_btn') }}</button>

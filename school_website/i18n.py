@@ -39,4 +39,5 @@ def template_globals():
         "school": content["school"],
         "about": content["about"],
         "features": content["features"],
+        "admission": content["admission"],
     }

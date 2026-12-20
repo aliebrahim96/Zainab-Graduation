@@ -64,6 +64,30 @@ LOCALIZED = {
                 ("Integrity", "We are honest, fair, and trustworthy."),
             ],
         },
+        "admission": {
+            "stages_intro": "We offer three academic stages at our Cairo campus:",
+            "stages": [
+                ("Primary", "Grades 1–6 — strong foundations in literacy, numeracy, and values."),
+                ("Preparatory", "Grades 7–9 — broader subjects and study skills for senior years."),
+                ("Secondary", "Grades 10–12 — preparation for national exams and higher education."),
+            ],
+            "requirements_title": "Application Requirements",
+            "requirements": [
+                "Completed application form (online or at school admissions office).",
+                "Birth certificate copy and recent passport photos.",
+                "Previous school report card for transfer students.",
+                "Placement assessment when required for the chosen stage.",
+                "Valid parent/guardian national ID and student ID if available.",
+            ],
+            "steps_title": "Registration Steps",
+            "steps": [
+                "Submit the application and required documents.",
+                "Book and attend the placement interview/assessment.",
+                "Receive acceptance letter and fee information.",
+                "Complete registration payment and sign the school policy.",
+                "Receive class assignment and student portal login details.",
+            ],
+        },
     },
     "ar": {
         "school": {
@@ -123,6 +147,30 @@ LOCALIZED = {
                 ("المسؤولية", "نتحمل مسؤولية أفعالنا وتعلمنا."),
                 ("التميز", "نسعى لأفضل ما لدينا في العلم والأخلاق."),
                 ("النزاهة", "نحن صادقون وعادلون وجديرون بالثقة."),
+            ],
+        },
+        "admission": {
+            "stages_intro": "نقدّم ثلاث مراحل دراسية في حرمنا بالقاهرة:",
+            "stages": [
+                ("ابتدائي", "الصفوف 1–6 — أساس قوي في القراءة والرياضيات والقيم."),
+                ("إعدادي", "الصفوف 7–9 — مواد أوسع ومهارات دراسة للمرحلة الثانوية."),
+                ("ثانوي", "الصفوف 10–12 — إعداد للثانوية العامة والجامعة."),
+            ],
+            "requirements_title": "شروط التقديم",
+            "requirements": [
+                "استمارة التقديم مكتملة (إلكترونيًا أو مكتب القبول).",
+                "صورة شهادة الميلاد وعدد من الصور الشخصية حديثة.",
+                "شهادة آخر سنة دراسية للمحولين من مدارس أخرى.",
+                "اختبار تحديد مستوى عند الحاجة للمرحلة المطلوبة.",
+                "بطاقة ولي الأمر سارية، وبطاقة الطالب إن وُجدت.",
+            ],
+            "steps_title": "خطوات التسجيل",
+            "steps": [
+                "تقديم الطلب والمستندات المطلوبة.",
+                "حجز موعد مقابلة/اختبار تحديد المستوى.",
+                "استلام خطاب القبول وبيان الرسوم.",
+                "سداد رسوم التسجيل والتوقيع على لائحة المدرسة.",
+                "استلام الفصل الدراسي وبيانات الدخول لبوابة الطالب.",
             ],
         },
     },

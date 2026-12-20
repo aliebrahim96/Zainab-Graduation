@@ -40,6 +40,46 @@ CREATE TABLE IF NOT EXISTS contact_messages (
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Student portal: class schedules, exams, evaluations (stage: primary, preparatory, secondary)
+CREATE TABLE IF NOT EXISTS class_schedules (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  stage VARCHAR(20) NOT NULL,
+  day_en VARCHAR(20) NOT NULL,
+  day_ar VARCHAR(20) NOT NULL,
+  period_number INT NOT NULL,
+  subject_en VARCHAR(100) NOT NULL,
+  subject_ar VARCHAR(100) NOT NULL,
+  time_slot VARCHAR(30) NOT NULL,
+  room VARCHAR(50) NOT NULL DEFAULT '—',
+  INDEX idx_schedules_stage (stage)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS exams (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  stage VARCHAR(20) NOT NULL,
+  subject_en VARCHAR(100) NOT NULL,
+  subject_ar VARCHAR(100) NOT NULL,
+  exam_date DATE NOT NULL,
+  exam_time VARCHAR(20) NOT NULL,
+  location_en VARCHAR(120) NOT NULL,
+  location_ar VARCHAR(120) NOT NULL,
+  INDEX idx_exams_stage (stage)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS student_evaluations (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  stage VARCHAR(20) NOT NULL,
+  title_en VARCHAR(150) NOT NULL,
+  title_ar VARCHAR(150) NOT NULL,
+  eval_date DATE NOT NULL,
+  weight VARCHAR(20) NOT NULL DEFAULT '—',
+  description_en VARCHAR(255) NOT NULL,
+  description_ar VARCHAR(255) NOT NULL,
+  INDEX idx_evaluations_stage (stage)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Portal sample rows: run `python init_db.py` or `python sync_portal.py` after creating tables.
+
 -- Sample teachers (safe to re-run only on empty DB; truncate first if re-importing)
 INSERT INTO teachers (name_en, name_ar, subject_en, subject_ar, qualification, image, bio_en, bio_ar) VALUES
 (

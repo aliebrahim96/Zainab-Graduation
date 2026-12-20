@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _('page_student_portal') }} — {{ school.name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero-sm">
+    <div class="container py-4">
+        <h1 class="display-6 fw-bold text-white mb-2">{{ _('page_student_portal') }}</h1>
+        <p class="text-white opacity-90 mb-1">{{ _('portal_sub') }}</p>
+        <p class="text-gold small mb-0">{{ _('portal_welcome', name=current_user.name) }}</p>
+    </div>
+</section>
+
+<section class="py-4 section-light border-bottom">
+    <div class="container">
+        <ul class="nav nav-pills portal-stage-tabs flex-wrap gap-2">
+            {% for key in stage_keys %}
+            <li class="nav-item">
+                <a class="nav-link {% if key == current_stage %}active{% endif %}"
+                   href="{{ url_for('student_portal', stage=key) }}">{{ stage_labels[key] }}</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<section class="py-5 section-light">
+    <div class="container">
+        <h2 class="h4 text-navy mb-3"><i class="bi bi-calendar-week text-gold me-2"></i>{{ _('tbl_class_schedule') }}</h2>
+        <div class="table-responsive portal-table-wrap mb-5">
+            <table class="table table-bordered table-striped align-middle bg-white mb-0">
+                <thead class="table-portal-head">
+                    <tr>
+                        <th>{{ _('col_day') }}</th>
+                        <th>{{ _('col_period') }}</th>
+                        <th>{{ _('col_subject') }}</th>
+                        <th>{{ _('col_time') }}</th>
+                        <th>{{ _('col_room') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in schedules %}
+                    <tr>
+                        <td>{{ row.day_for(lang) }}</td>
+                        <td>{{ row.period_number }}</td>
+                        <td>{{ row.subject_for(lang) }}</td>
+                        <td>{{ row.time_slot }}</td>
+                        <td>{{ row.room }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="5" class="text-muted text-center">{{ _('portal_empty') }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="h4 text-navy mb-3"><i class="bi bi-journal-check text-gold me-2"></i>{{ _('tbl_exams') }}</h2>
+        <div class="table-responsive portal-table-wrap mb-5">
+            <table class="table table-bordered table-striped align-middle bg-white mb-0">
+                <thead class="table-portal-head">
+                    <tr>
+                        <th>{{ _('col_subject') }}</th>
+                        <th>{{ _('col_date') }}</th>
+                        <th>{{ _('col_time') }}</th>
+                        <th>{{ _('col_location') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in exams %}
+                    <tr>
+                        <td>{{ row.subject_for(lang) }}</td>
+                        <td>{{ row.exam_date.strftime('%Y-%m-%d') }}</td>
+                        <td>{{ row.exam_time }}</td>
+                        <td>{{ row.location_for(lang) }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4" class="text-muted text-center">{{ _('portal_empty') }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="h4 text-navy mb-3"><i class="bi bi-clipboard-data text-gold me-2"></i>{{ _('tbl_evaluations') }}</h2>
+        <div class="table-responsive portal-table-wrap">
+            <table class="table table-bordered table-striped align-middle bg-white mb-0">
+                <thead class="table-portal-head">
+                    <tr>
+                        <th>{{ _('col_title') }}</th>
+                        <th>{{ _('col_date') }}</th>
+                        <th>{{ _('col_weight') }}</th>
+                        <th>{{ _('col_details') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in evaluations %}
+                    <tr>
+                        <td>{{ row.title_for(lang) }}</td>
+                        <td>{{ row.eval_date.strftime('%Y-%m-%d') }}</td>
+                        <td>{{ row.weight }}</td>
+                        <td>{{ row.description_for(lang) }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4" class="text-muted text-center">{{ _('portal_empty') }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

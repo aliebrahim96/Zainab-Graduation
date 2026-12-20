@@ -344,6 +344,34 @@ body.lang-ar {
     }
 }
 
+.portal-stage-tabs .nav-link {
+    color: var(--color-navy);
+    font-weight: 600;
+    border-radius: 2rem;
+    padding: 0.45rem 1.1rem;
+}
+
+.portal-stage-tabs .nav-link.active {
+    background: var(--color-navy);
+    color: #fff;
+}
+
+.table-portal-head {
+    background: var(--color-navy);
+    color: #fff;
+}
+
+.table-portal-head th {
+    font-weight: 600;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.portal-table-wrap {
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
 @keyframes floatIn {
     from {
         opacity: 0;

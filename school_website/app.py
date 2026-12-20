@@ -11,7 +11,9 @@ from config import Config
 from extensions import db
 from forms import ContactForm, LoginForm, RegistrationForm
 from i18n import get_lang, set_lang, template_globals, translate
-from models import ContactMessage, Teacher, User
+from models import ClassSchedule, ContactMessage, Exam, StudentEvaluation, Teacher, User
+from seed_portal_data import build_portal_samples
+from stages import VALID_STAGES, normalize_stage, stage_label
 
 csrf = CSRFProtect()
 
@@ -78,6 +80,45 @@ def create_app(config_class=Config):
     def about():
         return render_template("about.html", active_page="about")
 
+    @app.route("/admission")
+    def admission():
+        return render_template("admission.html", active_page="admission")
+
+    @app.route("/student-portal")
+    def student_portal():
+        if not _current_user():
+            flash(translate("flash_portal_login", get_lang()), "warning")
+            return redirect(url_for("login", next=url_for("student_portal")))
+
+        lang = get_lang()
+        current_stage = normalize_stage(request.args.get("stage"))
+        schedules = (
+            ClassSchedule.query.filter_by(stage=current_stage)
+            .order_by(ClassSchedule.day_en, ClassSchedule.period_number)
+            .all()
+        )
+        exams = (
+            Exam.query.filter_by(stage=current_stage)
+            .order_by(Exam.exam_date)
+            .all()
+        )
+        evaluations = (
+            StudentEvaluation.query.filter_by(stage=current_stage)
+            .order_by(StudentEvaluation.eval_date)
+            .all()
+        )
+        stage_labels = {key: stage_label(key, lang) for key in VALID_STAGES}
+        return render_template(
+            "student_portal.html",
+            active_page="student_portal",
+            current_stage=current_stage,
+            stage_keys=VALID_STAGES,
+            stage_labels=stage_labels,
+            schedules=schedules,
+            exams=exams,
+            evaluations=evaluations,
+        )
+
     @app.route("/teachers")
     def teachers():
         staff = Teacher.query.order_by(_teacher_order_column()).all()
@@ -130,10 +171,17 @@ def create_app(config_class=Config):
                 flash(translate("flash_register_error", lang), "danger")
         return render_template("register.html", active_page="register", form=form)
 
+    def _safe_next_url():
+        nxt = request.form.get("next") or request.args.get("next")
+        if nxt and nxt.startswith("/") and not nxt.startswith("//"):
+            return nxt
+        return None
+
     @app.route("/login", methods=["GET", "POST"])
     def login():
+        next_url = _safe_next_url()
         if _current_user():
-            return redirect(url_for("index"))
+            return redirect(next_url or url_for("index"))
 
         lang = get_lang()
         Form = LoginForm(lang)
@@ -144,9 +192,9 @@ def create_app(config_class=Config):
             if user and check_password_hash(user.password_hash, form.password.data):
                 _login_user(user)
                 flash(translate("flash_welcome_back", lang, name=user.full_name), "success")
-                return redirect(url_for("index"))
+                return redirect(next_url or url_for("index"))
             flash(translate("flash_login_invalid", lang), "danger")
-        return render_template("login.html", active_page="login", form=form)
+        return render_template("login.html", active_page="login", form=form, next_url=next_url)
 
     @app.route("/logout")
     def logout():
