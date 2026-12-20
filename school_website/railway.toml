@@ -1,0 +1,10 @@
+# Railway deployment — set project Root Directory to: school_website
+# Docs: https://docs.railway.app/
+
+[build]
+builder = "NIXPACKS"
+
+[deploy]
+startCommand = "gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120"
+# Run once after first MySQL provision (then comment out or remove):
+# releaseCommand = "python init_db.py"

@@ -192,4 +192,11 @@ def create_app(config_class=Config):
 app = create_app()
 
 if __name__ == "__main__":
-    app.run(debug=True, host="127.0.0.1", port=app.config["PORT"])
+    import os
+
+    from config import Config
+
+    # Local development only — production uses Gunicorn (see Procfile).
+    debug = not Config.is_production()
+    host = os.environ.get("FLASK_RUN_HOST", "127.0.0.1")
+    app.run(debug=debug, host=host, port=app.config["PORT"])
