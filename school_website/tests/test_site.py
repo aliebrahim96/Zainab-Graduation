@@ -34,7 +34,7 @@ class SiteTestCase(unittest.TestCase):
                 sess.pop("lang", None)
             response = c.get("/")
             self.assertIn(b'dir="rtl"', response.data)
-            self.assertIn("سكول هاب".encode("utf-8"), response.data)
+            self.assertIn("مدرسة المستقبل".encode("utf-8"), response.data)
 
     def test_public_pages_return_200_en(self):
         with self.client.session_transaction() as sess:
@@ -186,7 +186,7 @@ class SiteTestCase(unittest.TestCase):
         teachers = self.client.get("/teachers")
         self.assertIn(b'dir="rtl"', teachers.data)
         about = self.client.get("/about")
-        self.assertIn("سكول هاب".encode("utf-8"), about.data)
+        self.assertIn("مدرسة المستقبل".encode("utf-8"), about.data)
 
     def test_health_and_db_check(self):
         health = self.client.get("/health").get_json()

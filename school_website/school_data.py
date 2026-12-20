@@ -3,11 +3,11 @@
 LOCALIZED = {
     "en": {
         "school": {
-            "name": "School Hub",
+            "name": "Future School",
             "tagline": "Nurturing minds, building character, inspiring excellence.",
-            "logo_icon": "SH",
+            "logo_icon": "FS",
             "phone": "+20 2 2415 7890",
-            "email": "info@schoolhub.edu.eg",
+            "email": "info@futureschool.edu.eg",
             "address_line1": "15 El-Tahrir Street, Nasr City",
             "address_line2": "Cairo 11765, Egypt",
         },
@@ -35,7 +35,7 @@ LOCALIZED = {
         ],
         "about": {
             "intro": (
-                "School Hub is a welcoming community where students from diverse "
+                "Future School is a welcoming community where students from diverse "
                 "backgrounds learn with confidence, curiosity, and respect."
             ),
             "history": (
@@ -91,11 +91,11 @@ LOCALIZED = {
     },
     "ar": {
         "school": {
-            "name": "سكول هاب",
+            "name": "مدرسة المستقبل",
             "tagline": "نرعى العقول، نبني الشخصية، ونلهم التميز.",
-            "logo_icon": "شه",
+            "logo_icon": "مست",
             "phone": "+20 10 1234 5678",
-            "email": "info@schoolhub.edu.eg",
+            "email": "info@futureschool.edu.eg",
             "address_line1": "١٥ شارع التحرير، مدينة نصر",
             "address_line2": "القاهرة ١١٧٦٥، جمهورية مصر العربية",
         },
@@ -123,7 +123,7 @@ LOCALIZED = {
         ],
         "about": {
             "intro": (
-                "سكول هاب مجتمع ترحيبي يتعلم فيه طلاب من خلفيات متنوعة "
+                "مدرسة المستقبل مجتمع ترحيبي يتعلم فيه طلاب من خلفيات متنوعة "
                 "بثقة وفضول واحترام."
             ),
             "history": (

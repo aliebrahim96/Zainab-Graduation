@@ -1,4 +1,4 @@
-# Deploy School Hub on Railway
+# Deploy Future School on Railway
 
 Minimum production setup for this Flask app. **Do not commit `.env` or paste credentials into the repo.**
 
